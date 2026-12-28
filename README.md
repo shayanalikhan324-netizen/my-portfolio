@@ -4,6 +4,8 @@ A premium, responsive personal portfolio for **Shayan Ali Khan**, SEO, GEO, AEO 
 
 Built with **React 19 + TypeScript + Vite 8**, **React Router 7**, handcrafted CSS, `lucide-react` icons and self-hosted variable fonts (Inter + Plus Jakarta Sans). No UI framework or CSS utility library is used.
 
+**Live site:** https://my-portfolio-xi-seven-49.vercel.app · **Repository:** https://github.com/shayanalikhan324-netizen/my-portfolio
+
 ## Quick start
 
 Requires Node `^20.19.0` or `>=22.12.0` (Vite 8 requirement). Developed and verified on Node 26 with npm 11.
@@ -39,16 +41,16 @@ All portfolio copy and data live in **`src/data/site.ts`**: profile details, nav
 
 ## Before going live
 
-### 1. Replace the placeholder domain
+### 1. Domain / canonical URL
 
-The site currently uses **`https://shayanalikhan.com`** as a placeholder production domain. Replace it everywhere before launch:
+The site is deployed at **`https://my-portfolio-xi-seven-49.vercel.app`** and that URL is used as the canonical production URL. When a custom domain is ready, replace it everywhere:
 
 - `src/data/site.ts` → `SITE_URL` (also used for the case-study JSON-LD URL)
 - `index.html` → canonical, `og:url`, `og:image`, `twitter:image`, and `@id` / `url` / `image` values in JSON-LD
 - `public/robots.txt` → `Sitemap:` line
 - `public/sitemap.xml` → both `<loc>` entries (and update `<lastmod>` when content changes)
 
-Then search the project for `shayanalikhan.com` (excluding `node_modules/` and `dist/`) to confirm nothing was missed, and rebuild.
+Then search the project for `my-portfolio-xi-seven-49.vercel.app` (excluding `node_modules/`, `dist/`, `.vercel/`) to confirm nothing was missed, rebuild, and redeploy.
 
 ### 2. Placeholders & supplied assets
 

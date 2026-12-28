@@ -22,7 +22,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 
-export const SITE_URL = "https://shayanalikhan.com";
+export const SITE_URL = "https://my-portfolio-xi-seven-49.vercel.app";
 export const CASE_STUDY_PATH = "/projects/the-dentx-studio";
 export const DENTX_URL = "https://thedentxstudio.com/";
 export const DENTX_LABEL = "thedentxstudio.com";
