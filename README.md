@@ -79,6 +79,7 @@ Keep this standard when adding new content or metrics.
 - Per-route title, meta description, canonical URL, robots value, Open Graph and Twitter tags via `usePageMeta`.
 - Structured data: `WebSite` + `Person` (static in `index.html`) and `CreativeWork` for the case study.
 - `public/robots.txt`, `public/sitemap.xml`, `public/site.webmanifest`.
+- Google Search Console: property `https://my-portfolio-xi-seven-49.vercel.app/` verified via the HTML meta tag in `index.html`; `sitemap.xml` submitted (2 URLs).
 - Custom "SA" favicon set: `favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`.
 - Descriptive image alt text on the portrait and all Dentx Studio screenshots; decorative visuals and charts are `aria-hidden`.
 - The profile portrait and Dentx Studio screenshots are served as WebP with JPG fallbacks.
