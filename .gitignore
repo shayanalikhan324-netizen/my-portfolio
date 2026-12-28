@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+Thumbs.db
+
+# Unrelated university assignment files kept on the desktop but not part of this portfolio repo
+BC250213791_CS304P_Assignment2.cpp
+CS205_Assignment2_BC250213791.docx
+CS205_Assignment2_BC250213791_screenshot.png
