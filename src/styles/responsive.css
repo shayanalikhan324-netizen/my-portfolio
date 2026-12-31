@@ -16,11 +16,15 @@
   .primary-nav__link { padding-inline: 0.6rem; }
 }
 
+@media (min-width: 1101px) and (max-width: 1160px) {
+  .float-card--analytics { right: -62px; }
+}
+
 @media (max-width: 1100px) {
   .hero__inner { gap: 40px; }
   .float-card--search { left: -18px; }
   .float-card--project { left: -24px; }
-  .float-card--analytics { right: -22px; }
+  .float-card--analytics { right: -42px; }
 }
 
 @media (max-width: 1020px) {
@@ -36,7 +40,7 @@
   .hero__portrait-wrap { width: min(100%, 350px); }
   .float-card--search { top: 18px; left: -36px; }
   .float-card--project { left: -48px; bottom: 8px; }
-  .float-card--analytics { top: 42%; right: -42px; }
+  .float-card--analytics { top: 43%; right: -82px; }
 
   .about__inner { grid-template-columns: 1fr; gap: 40px; }
   .about__aside { max-width: 640px; }
