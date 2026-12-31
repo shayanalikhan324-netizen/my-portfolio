@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BookOpen, Mail } from "lucide-react";
-import { navLinks, profile } from "../../data/site";
+import { footerLinks, profile } from "../../data/site";
 import { LinkedInIcon, WhatsAppIcon } from "../ui/BrandIcons";
 
 export default function Footer() {
@@ -21,8 +21,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="site-footer__tagline">
-              Building digital presence and driving organic growth through SEO, modern web
-              technologies and continuous learning.
+              Helping businesses grow through search and AI — practical SEO, AEO, GEO and
+              SEO-ready web development.
             </p>
             <ul className="footer-social" aria-label="Social links">
               <li>
@@ -84,7 +84,7 @@ export default function Footer() {
           <nav className="site-footer__col" aria-label="Footer navigation">
             <h2 className="site-footer__title">Explore</h2>
             <ul className="site-footer__links">
-              {navLinks.map((link) => (
+              {footerLinks.map((link) => (
                 <li key={link.id}>
                   <Link to={`/#${link.id}`}>{link.label}</Link>
                 </li>

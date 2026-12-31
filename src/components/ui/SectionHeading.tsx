@@ -3,6 +3,7 @@ type SectionHeadingProps = {
   title: string;
   lead?: string;
   id?: string;
+  as?: "h2" | "h3";
   align?: "left" | "center";
   tone?: "light" | "dark";
   className?: string;
@@ -13,12 +14,14 @@ export default function SectionHeading({
   title,
   lead,
   id,
+  as: Tag = "h2",
   align = "left",
   tone = "light",
   className = "",
 }: SectionHeadingProps) {
   const classes = [
     "section-heading",
+    Tag === "h3" ? "section-heading--sub" : "",
     align === "center" ? "section-heading--center" : "",
     tone === "dark" ? "section-heading--on-dark" : "",
     className,
@@ -29,9 +32,9 @@ export default function SectionHeading({
   return (
     <div className={classes}>
       <span className="eyebrow">{eyebrow}</span>
-      <h2 id={id} className="section-heading__title">
+      <Tag id={id} className="section-heading__title">
         {title}
-      </h2>
+      </Tag>
       {lead ? <p className="section-heading__lead">{lead}</p> : null}
     </div>
   );

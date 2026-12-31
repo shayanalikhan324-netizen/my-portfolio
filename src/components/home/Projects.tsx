@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Globe, Image as ImageIcon, Plus } from "lucide-react";
-import { featuredProject, futureProjects } from "../../data/site";
+import { ArrowUpRight, BookOpenCheck, Globe, Image as ImageIcon, Plus } from "lucide-react";
+import { blogProject, featuredProject, futureProjects } from "../../data/site";
 import ProjectPreview from "../ui/ProjectPreview";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
@@ -13,7 +13,7 @@ export default function Projects() {
           <SectionHeading
             eyebrow="Projects"
             title="Featured Projects"
-            lead="A closer look at real project work — starting with an SEO engagement that is currently in progress."
+            lead="A closer look at real project work — an SEO engagement in progress and a live SEO blog I built and write."
             id="projects-title"
           />
         </Reveal>
@@ -93,9 +93,38 @@ export default function Projects() {
           </article>
         </Reveal>
 
-        <div className="future-projects">
+        <div className="project-cards">
+          <Reveal>
+            <article className="live-card">
+              <div className="live-card__top">
+                <span className="soon-tag soon-tag--live">{blogProject.label}</span>
+                <span className="live-card__count">{blogProject.guideCount}</span>
+              </div>
+
+              <span className="live-card__icon" aria-hidden="true">
+                <BookOpenCheck size={23} />
+              </span>
+
+              <p className="live-card__category">{blogProject.category}</p>
+              <h3 className="live-card__title">{blogProject.title}</h3>
+              <p className="live-card__desc">{blogProject.description}</p>
+
+              <a
+                className="live-card__link"
+                href={blogProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Globe size={15} aria-hidden="true" />
+                {blogProject.urlLabel}
+                <ArrowUpRight size={15} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </article>
+          </Reveal>
+
           {futureProjects.map((project, index) => (
-            <Reveal key={project.label} delay={index * 90}>
+            <Reveal key={project.label} delay={(index + 1) * 80}>
               <article className="future-card">
                 <div className="future-card__art" aria-hidden="true">
                   <div className="future-card__chrome">

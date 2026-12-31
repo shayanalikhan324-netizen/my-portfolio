@@ -160,7 +160,7 @@ export default function CaseStudyPage() {
                 ))}
               </div>
 
-              <aside className="case-callout" aria-label="Note on results">
+              <div className="case-callout" role="note" aria-label="Note on results">
                 <span className="case-callout__icon">
                   <Info size={20} aria-hidden="true" />
                 </span>
@@ -168,7 +168,7 @@ export default function CaseStudyPage() {
                   <h3>{caseStudy.callout.title}</h3>
                   <p>{caseStudy.callout.text}</p>
                 </div>
-              </aside>
+              </div>
             </div>
           </Reveal>
         </div>

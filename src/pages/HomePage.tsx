@@ -1,10 +1,12 @@
 import Hero from "../components/home/Hero";
-import About from "../components/home/About";
-import Skills from "../components/home/Skills";
-import Experience from "../components/home/Experience";
+import Services from "../components/home/Services";
+import WhyWorkWithMe from "../components/home/WhyWorkWithMe";
 import Projects from "../components/home/Projects";
-import EducationCertifications from "../components/home/EducationCertifications";
-import CareerGoals from "../components/home/CareerGoals";
+import CaseStudies from "../components/home/CaseStudies";
+import Process from "../components/home/Process";
+import About from "../components/home/About";
+import Tools from "../components/home/Tools";
+import Testimonials from "../components/home/Testimonials";
 import Contact from "../components/home/Contact";
 import { homeMeta } from "../data/site";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -20,12 +22,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
+      <Services />
+      <WhyWorkWithMe />
       <Projects />
-      <EducationCertifications />
-      <CareerGoals />
+      <CaseStudies />
+      <Process />
+      <About />
+      <Tools />
+      <Testimonials />
       <Contact />
     </>
   );

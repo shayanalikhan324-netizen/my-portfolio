@@ -84,7 +84,7 @@
 
 .exp-card__heading { min-width: 0; }
 
-.exp-card__heading h3 {
+.exp-card__heading h4 {
   font-size: clamp(1.22rem, 2vw, 1.45rem);
   letter-spacing: -0.025em;
   line-height: 1.25;
@@ -343,14 +343,6 @@
 }
 
 /* Future project placeholders */
-.future-projects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.future-projects > .reveal { height: 100%; }
-
 .future-card {
   display: flex;
   flex-direction: column;
@@ -425,7 +417,12 @@
   box-shadow: var(--shadow-xs);
 }
 
-.future-card__body { padding: 20px 24px 24px; }
+.future-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 24px 24px;
+}
 
 .future-card__label {
   color: var(--blue-600);

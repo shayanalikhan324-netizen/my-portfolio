@@ -22,22 +22,22 @@ npm run preview    # serve dist/ at http://127.0.0.1:4173
 
 | Route | Page |
 | --- | --- |
-| `/` | Home: Hero, About, Skills, Experience, Projects, Education & Certifications, Career Goals, Contact |
+| `/` | Home: 1 Hero · 2 Services · 3 Why Work With Me · 4 Featured Projects · 5 Case Studies & Results · 6 My Process · 7 About Me (with Experience and Education & Certifications) · 8 Tools & Technologies · 9 Testimonials · 10 Contact |
 | `/projects/the-dentx-studio` | The Dentx Studio SEO case study |
 | `*` | 404 page (sets `robots: noindex, follow`) |
 
-Navigation links to home sections use clean hash URLs such as `/#skills` and `/#contact`. `ScrollManager` handles section offset and scroll-to-top on route changes.
+Navigation links to home sections use clean hash URLs such as `/#services` and `/#contact`. `ScrollManager` handles section offset and scroll-to-top on route changes.
 
 ## Editing content
 
-All portfolio copy and data live in **`src/data/site.ts`**: profile details, navigation, hero, about, skills, grouped tools (`toolGroups` — Google Tools, SEO & Research, AI Assistants), experience, projects, education/certification, career goals, case study content and page metadata.
+All portfolio copy and data live in **`src/data/site.ts`**: profile details, navigation (`navLinks`, `footerLinks`, `sectionIds`), hero, services, why-work-with-me reasons, projects (`featuredProject`, `blogProject`, `futureProjects`, `projectScreenshots`), results case study and measurement framework (`resultsSection`), process steps (`processSection`), about, experience, education/certification, grouped tools (`toolGroups` — Google Tools, SEO & Research, AI Assistants, Web Development), testimonials, contact section and enquiry steps (`contactSection`), case study content and page metadata.
 
 - Section components are in `src/components/home/`; layout pieces in `src/components/layout/`; shared UI in `src/components/ui/`.
 - Page components are in `src/pages/`.
 - Styles are hand-written CSS, imported in order from `src/main.tsx`:
-  `base.css` → `layout.css` → `home.css` → `sections-a.css` → `sections-b.css` → `pages.css` → `responsive.css`.
+  `base.css` → `layout.css` → `home.css` → `sections-a.css` → `sections-b.css` → `sections-c.css` → `pages.css` → `responsive.css`.
 - Dynamic head tags (title, description, canonical, Open Graph, Twitter, robots) are managed by `src/hooks/usePageMeta.ts`.
-- Static home-page SEO and the `WebSite` / `Person` JSON-LD live in `index.html`. The case study injects `CreativeWork` JSON-LD in `src/pages/CaseStudyPage.tsx`.
+- Static home-page SEO and the `WebSite` / `Person` JSON-LD (including a `hasOfferCatalog` for the four services) live in `index.html`. The case study injects `CreativeWork` JSON-LD in `src/pages/CaseStudyPage.tsx`.
 
 ## Before going live
 
@@ -57,17 +57,21 @@ Then search the project for `my-portfolio-xi-seven-49.vercel.app` (excluding `no
 | Item | Status & where it appears | Notes |
 | --- | --- | --- |
 | **LinkedIn profile URL** | Pending — `profile.linkedinUrl` in `src/data/site.ts` (currently `""`) | Paste the real URL. The LinkedIn cards in **Contact** and the **Footer** (icon + text link) automatically become clickable external links when this value is set. Optionally add the URL to `sameAs` in `index.html` JSON-LD. |
-| **The Dentx Studio website URL** | Added — `DENTX_URL` / `DENTX_LABEL` in `src/data/site.ts` (`https://thedentxstudio.com/`) | Linked as an external link in the home project card meta, case-study snapshot, "Website & screenshots" status list, and the case-study JSON-LD `about.url`. |
+| **Learn SEO Today blog** | Added — `blogProject` in `src/data/site.ts` (`https://seowithshayan.blogspot.com/`) | Live project card in **Featured Projects** linking to the blog, labelled with its 7 published guides. Update `guideCount` and the description if the post count or focus changes. |
+| **The Dentx Studio website URL** | Added — `DENTX_URL` / `DENTX_LABEL` in `src/data/site.ts` (`https://thedentxstudio.com/`) | Linked as an external link in the home project card meta, Results case-study card, case-study snapshot, "Website & screenshots" status list, and the case-study JSON-LD `about.url`. |
 | **The Dentx Studio screenshots** | Added — live captures of `https://thedentxstudio.com/` in `public/images/projects/` and `projectScreenshots` in `src/data/site.ts` | Four 1440×900 captures (homepage, treatments overview, dental implants page, contact page) served as WebP with JPG fallback. `ProjectPreview.tsx` shows the framed homepage in the home project card and case-study media block; `ProjectGallery.tsx` renders the 4-image gallery under `#screenshots` on the case study, with JPGs opening in full size. To refresh, retake at 1440×900, save the same file names as `.webp` + `.jpg`, and update `alt`/captions in `site.ts` if the pages change. |
 | **DigiSkills.pk certificate image** | Added — `cert-preview` block in `src/components/home/EducationCertifications.tsx`; `certification.image*`, `issueDate`, `certificateId`, `verifyUrl` in `site.ts` | Filled from the supplied PDF (`public/images/seo-certificate.jpg` / `.webp`, 1400×990). If the certificate is reissued, regenerate both images and update the issue date, certificate ID and alt text in `site.ts`. |
-| **Future projects** | `futureProjects` in `src/data/site.ts` and `src/components/home/Projects.tsx` | Replace the two reserved cards with real projects once they are ready to share. |
+| **Future projects** | `futureProjects` in `src/data/site.ts` and `src/components/home/Projects.tsx` | Replace the two reserved placeholder cards (bottom row of the Featured Projects grid) with real projects once they are ready to share. |
+| **Testimonials** | `testimonials` in `src/data/site.ts` and `src/components/home/Testimonials.tsx` | Intentionally shows an honest empty state until genuine, permitted client feedback exists. Replace the empty-state copy with real quotes only when available. |
 | **Profile photo / OG image** | `profile.photoJpg`, `profile.photoWebp`, `profile.photoWidth`, `profile.photoHeight`, `profile.ogImage` in `site.ts`; files in `public/images/` | Regenerate `shayan-ali-khan.jpg` / `.webp` from the grey-background portrait source (1024×1536 PNG) if the photo changes. Current files: 577×606 JPG (~32 KB) and WebP (~28 KB), cropped from the top of the portrait. The social image is `og-image.png` (1200×630, JPG fallback also present). |
 
 ### 3. Content accuracy
 
 The site intentionally avoids fabricated claims:
 
-- No traffic, ranking, lead or revenue results are shown for The Dentx Studio because the project is in progress. Both the case study callout and page copy state this.
+- No traffic, ranking, lead or revenue results are shown for The Dentx Studio because the project is in progress. The **Case Studies & Results** section, the case-study callout and the page copy all state this; the measurement framework lists only the tools that will be used to verify future results ("No metrics are published until they are confirmed.").
+- The Testimonials section shows an honest empty state explaining that no public client quotes have been collected yet, rather than invented feedback.
+- The Learn SEO Today project card reflects the live blog (7 published guides at `seowithshayan.blogspot.com`).
 - The hero Search Console card is decorative and explicitly labelled **Illustrative**.
 - The Rehman Marketing Agency entry lists only the verified role, dates and two bullet points.
 - The certificate shows only details verified from the supplied DigiSkills PDF: provider, duration, description, issue date (20 Jul 2026), certificate ID (FWGAXH6MK) and the official verification link.
@@ -121,12 +125,13 @@ src/
   hooks/                       usePageMeta, useActiveSection
   components/
     layout/                    Header, Footer, Layout, ScrollManager, BackToTop
-    home/                      Hero, About, Skills, Experience, Projects,
-                               EducationCertifications, CareerGoals, Contact
+    home/                      Hero, Services, WhyWorkWithMe, Projects, CaseStudies,
+                               Process, About, Experience, EducationCertifications,
+                               Tools, Testimonials, Contact
     ui/                        BrandIcons, ProjectGallery, ProjectPreview, Reveal,
                                SectionHeading
   pages/                       HomePage, CaseStudyPage, NotFoundPage
-  styles/                      7 handcrafted CSS files
+  styles/                      8 handcrafted CSS files
 ```
 
 ## External links

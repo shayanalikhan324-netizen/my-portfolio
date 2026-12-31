@@ -215,6 +215,23 @@ main:focus { outline: none; }
   line-height: 1.7;
 }
 
+.section-heading--sub {
+  gap: 10px;
+  max-width: 660px;
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+.section-heading--sub .section-heading__title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.section-heading--sub .section-heading__lead {
+  font-size: 0.985rem;
+  line-height: 1.68;
+}
+
+.section-heading--on-dark .eyebrow { color: var(--blue-400); }
 .section-heading--on-dark .section-heading__title { color: #fff; }
 .section-heading--on-dark .section-heading__lead { color: rgba(255, 255, 255, 0.72); }
 

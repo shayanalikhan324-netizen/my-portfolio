@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { ArrowRight, ArrowUpRight, BookOpen, CircleCheck, Info, Mail, Send } from "lucide-react";
-import { profile } from "../../data/site";
+import { contactSection, profile } from "../../data/site";
 import { LinkedInIcon, WhatsAppIcon } from "../ui/BrandIcons";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
@@ -188,12 +188,28 @@ export default function Contact() {
       <div className="container">
         <Reveal>
           <SectionHeading
-            eyebrow="Contact"
-            title="Let's Work Together"
-            lead="Have a project, opportunity or collaboration in mind? I'd love to hear from you."
+            eyebrow={contactSection.eyebrow}
+            title={contactSection.heading}
+            lead={contactSection.lead}
             id="contact-title"
           />
         </Reveal>
+
+        <ol className="contact-steps" aria-label="How the enquiry process works">
+          {contactSection.steps.map((step, index) => (
+            <Reveal as="li" key={step.number} delay={index * 70}>
+              <article className="contact-step">
+                <span className="contact-step__number" aria-hidden="true">
+                  {step.number}
+                </span>
+                <div className="contact-step__body">
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </ol>
 
         <div className="contact__layout">
           <div className="contact__channels">

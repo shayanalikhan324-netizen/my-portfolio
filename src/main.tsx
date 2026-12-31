@@ -7,6 +7,7 @@ import "./styles/layout.css";
 import "./styles/home.css";
 import "./styles/sections-a.css";
 import "./styles/sections-b.css";
+import "./styles/sections-c.css";
 import "./styles/pages.css";
 import "./styles/responsive.css";
 import App from "./App";

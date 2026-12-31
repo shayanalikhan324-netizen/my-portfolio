@@ -28,19 +28,19 @@ export default function Hero() {
           </p>
 
           <h1 id="hero-title" className="hero__title">
-            {hero.headlineTop}
+            {hero.headlineTop}{" "}
             <span className="hero__title-accent">{hero.headlineBottom}</span>
           </h1>
 
           <p className="hero__intro">{hero.intro}</p>
 
           <div className="hero__actions">
-            <Link to="/#projects" className="btn btn--primary btn--lg">
-              Explore My Work
+            <Link to="/#services" className="btn btn--primary btn--lg">
+              Explore Services
               <ArrowRight className="btn-icon" size={18} aria-hidden="true" />
             </Link>
             <Link to="/#contact" className="btn btn--ghost btn--lg">
-              Contact Me
+              Start a Project
               <Mail size={18} aria-hidden="true" />
             </Link>
           </div>

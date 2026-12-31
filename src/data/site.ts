@@ -1,22 +1,31 @@
 import type { LucideIcon } from "lucide-react";
 import {
   BookOpen,
+  BookOpenCheck,
   Bot,
+  Braces,
   Bug,
   ChartColumn,
   ChartNoAxesCombined,
   Clock,
   CodeXml,
+  Compass,
+  Component,
   FileCheck2,
+  FileSearch,
   FileText,
   Gauge,
+  GitBranch,
   Globe,
   GraduationCap,
   KeyRound,
   Link2,
   Megaphone,
   MessageSquareText,
+  PanelsTopLeft,
+  Route,
   Search,
+  ShieldCheck,
   Sparkles,
   Target,
   TrendingUp,
@@ -53,7 +62,7 @@ export const profile = {
 export const homeMeta = {
   title: "Shayan Ali Khan | SEO, GEO, AEO & Web Development Specialist",
   description:
-    "Portfolio of Shayan Ali Khan — SEO, GEO, AEO & Web Development Specialist and BSCS student at Virtual University of Pakistan. Explore SEO skills, experience with The Dentx Studio, certification and projects.",
+    "Shayan Ali Khan helps small businesses grow through SEO, AEO, GEO and SEO-ready web development. Explore services, projects, process and credentials.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -62,39 +71,167 @@ export const homeMeta = {
 
 export type NavLink = { id: string; label: string };
 
+/** Primary header navigation (kept compact so it fits on one line). */
 export const navLinks: NavLink[] = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
+  { id: "services", label: "Services" },
   { id: "projects", label: "Projects" },
-  { id: "education", label: "Education" },
+  { id: "results", label: "Results" },
+  { id: "process", label: "Process" },
+  { id: "about", label: "About" },
+  { id: "tools", label: "Tools" },
   { id: "contact", label: "Contact" },
 ];
 
-export const sectionIds = navLinks.map((link) => link.id);
+/** Full homepage index for the footer. */
+export const footerLinks: NavLink[] = [
+  { id: "services", label: "Services" },
+  { id: "why-me", label: "Why Work With Me" },
+  { id: "projects", label: "Featured Projects" },
+  { id: "results", label: "Case Studies & Results" },
+  { id: "process", label: "My Process" },
+  { id: "about", label: "About Me" },
+  { id: "tools", label: "Tools & Technologies" },
+  { id: "testimonials", label: "Testimonials" },
+  { id: "contact", label: "Contact" },
+];
+
+/** Every homepage section id in scroll order, used for active-link tracking. */
+export const sectionIds: string[] = [
+  "home",
+  "services",
+  "why-me",
+  "projects",
+  "results",
+  "process",
+  "about",
+  "tools",
+  "testimonials",
+  "contact",
+];
 
 /* ------------------------------------------------------------------ */
-/* Hero                                                                */
+/* 1. Hero                                                             */
 /* ------------------------------------------------------------------ */
 
 export const hero = {
   badge: "Open to opportunities",
   name: "Shayan Ali Khan",
   role: "SEO, GEO, AEO & Web Development Specialist",
-  headlineTop: "Building Digital Presence.",
-  headlineBottom: "Driving Organic Growth.",
+  headlineTop: "Helping businesses grow",
+  headlineBottom: "through search and AI.",
   intro:
-    "I'm a Computer Science student passionate about Search Engine Optimization, digital growth and modern web technologies. I work on improving website visibility through keyword research, on-page SEO, off-page SEO, technical SEO and website optimization.",
+    "I'm Shayan Ali Khan — an SEO, AEO, GEO and web development specialist. I help small businesses get found on Google, show up in AI-generated answers, and build fast, SEO-ready websites that support real business goals.",
   highlights: [
+    { value: "The Dentx Studio", label: "SEO Project Lead · In Progress" },
+    { value: "7 published guides", label: "Learn SEO Today blog" },
     { value: "BSCS · 5th Semester", label: "Virtual University of Pakistan" },
-    { value: "SEO Practical Course", label: "DigiSkills.pk · 3 Months" },
-    { value: "The Dentx Studio", label: "SEO Project Lead" },
   ],
 };
 
 /* ------------------------------------------------------------------ */
-/* About                                                               */
+/* 2. Services                                                         */
+/* ------------------------------------------------------------------ */
+
+export type Service = {
+  number: string;
+  tag: string;
+  title: string;
+  outcome: string;
+  description: string;
+  deliverables: string[];
+  icon: LucideIcon;
+};
+
+export const services = {
+  eyebrow: "Services",
+  heading: "How I can help your business grow",
+  lead:
+    "Four focused services that make your business easier to find, understand and choose — in search results and in AI-generated answers.",
+  items: [
+    {
+      number: "01",
+      tag: "SEO",
+      title: "Search Engine Optimization",
+      outcome: "Be found by customers already searching for what you offer.",
+      description:
+        "I research the searches your customers actually use, then improve your pages, content and site structure so search engines can understand and rank them with confidence.",
+      deliverables: ["Keyword research", "On-page & content SEO", "Technical SEO"],
+      icon: Search,
+    },
+    {
+      number: "02",
+      tag: "AEO",
+      title: "Answer Engine Optimization",
+      outcome: "Show up where customers are looking for answers.",
+      description:
+        "I structure your pages around real customer questions — with clear answers, clean formatting and structured data — so search engines can feature you in snippets, People Also Ask and voice results.",
+      deliverables: ["Question-led content", "Structured data", "Snippet-ready formatting"],
+      icon: MessageSquareText,
+    },
+    {
+      number: "03",
+      tag: "GEO",
+      title: "Generative Engine Optimization",
+      outcome: "Become visible in AI-generated answers.",
+      description:
+        "I help AI tools like ChatGPT, Gemini, Perplexity and Google AI Overviews understand who you are and what you offer — through clear entity details, AI-readable structure and citable content.",
+      deliverables: ["Entity & brand clarity", "AI-readable site content", "Citable, well-structured pages"],
+      icon: Bot,
+    },
+    {
+      number: "04",
+      tag: "Web",
+      title: "SEO-Ready Web Development",
+      outcome: "Launch a fast, modern website built to be found.",
+      description:
+        "I build clean, responsive websites with technical SEO baked in from the start — sensible page structure, fast-loading layouts and a mobile-first experience.",
+      deliverables: ["Responsive front-end builds", "Clean, crawlable structure", "Performance-conscious pages"],
+      icon: CodeXml,
+    },
+  ] as Service[],
+};
+
+/* ------------------------------------------------------------------ */
+/* 3. Why Work With Me                                                 */
+/* ------------------------------------------------------------------ */
+
+export type Reason = { title: string; description: string; icon: LucideIcon };
+
+export const whyWorkWithMe = {
+  eyebrow: "Why Work With Me",
+  heading: "Practical SEO. Clear communication. No guesswork.",
+  text:
+    "I'm building my career on real project work and transparent reporting. When we work together, you'll always know what I'm doing, why it matters and what the data actually shows.",
+  reasons: [
+    {
+      title: "Research first, always",
+      description:
+        "Every project starts with your business, your customers and the searches that matter — never a copy-pasted checklist.",
+      icon: Search,
+    },
+    {
+      title: "Grounded in practice",
+      description:
+        "I write and publish SEO guides only after using each technique on a live page, and I bring that same hands-on process to your site.",
+      icon: BookOpenCheck,
+    },
+    {
+      title: "Technical + marketing",
+      description:
+        "A Computer Science background plus certified SEO training lets me move between site code and search strategy without hand-offs.",
+      icon: CodeXml,
+    },
+    {
+      title: "Honest, plain-English reporting",
+      description:
+        "No guaranteed rankings and no invented numbers. You get clear updates on what I did, what changed and what is still in progress.",
+      icon: ShieldCheck,
+    },
+  ] as Reason[],
+};
+
+/* ------------------------------------------------------------------ */
+/* 7. About                                                            */
 /* ------------------------------------------------------------------ */
 
 export const about = {
@@ -103,7 +240,8 @@ export const about = {
   paragraphs: [
     "I'm Shayan Ali Khan, a BS Computer Science student at Virtual University of Pakistan, currently in my fifth semester.",
     "I'm passionate about SEO, digital marketing and modern web technologies. I enjoy understanding how search engines work, researching keywords, optimizing websites and finding ways to improve online visibility.",
-    "I'm continuously developing my practical skills through real-world projects and learning experiences, with the goal of becoming a skilled SEO, GEO, AEO & Web Development Specialist.",
+    "My goal is to combine SEO, web development and emerging technologies to help businesses build a stronger digital presence. I believe in continuous learning, practical experience and delivering meaningful results.",
+    "I also write Learn SEO Today, a public blog where every guide starts with a technique I've just tested on a live page and explains it plainly for beginners.",
   ],
   facts: [
     { icon: GraduationCap, label: "Degree", value: "BS Computer Science (BSCS)" },
@@ -111,56 +249,23 @@ export const about = {
     { icon: Clock, label: "Current Status", value: "5th Semester · Currently Studying" },
     { icon: Globe, label: "Languages", value: "English · Urdu · Pashto" },
   ] as { icon: LucideIcon; label: string; value: string }[],
-  focus: ["SEO", "Digital Marketing", "Modern Web Technologies"],
+  focus: ["SEO", "AEO", "GEO", "Web Development", "Digital Marketing"],
 };
 
 /* ------------------------------------------------------------------ */
-/* Skills                                                              */
+/* 8. Tools & Technologies                                             */
 /* ------------------------------------------------------------------ */
-
-export type Skill = { title: string; description: string; icon: LucideIcon };
-
-export const seoSkills: Skill[] = [
-  {
-    title: "Search Engine Optimization",
-    description:
-      "Understanding how search engines crawl, index and rank pages so websites can earn lasting visibility.",
-    icon: Search,
-  },
-  {
-    title: "On-Page SEO",
-    description:
-      "Structuring titles, headings, content and internal links so every page is clear for users and search engines.",
-    icon: FileText,
-  },
-  {
-    title: "Off-Page SEO",
-    description:
-      "Building authority and credibility through quality backlinks and a consistent, trustworthy online presence.",
-    icon: Link2,
-  },
-  {
-    title: "Keyword Research",
-    description:
-      "Finding the terms real people search for and mapping them to the right pages and content.",
-    icon: KeyRound,
-  },
-  {
-    title: "Website Optimization",
-    description:
-      "Improving site structure, speed and technical foundations for smoother experiences and better crawling.",
-    icon: Gauge,
-  },
-];
 
 export type ToolGroup = {
   title: string;
+  icon: LucideIcon;
   tools: { title: string; description: string; icon: LucideIcon }[];
 };
 
 export const toolGroups: ToolGroup[] = [
   {
     title: "Google Tools",
+    icon: ChartColumn,
     tools: [
       {
         title: "Google Search Console",
@@ -201,6 +306,7 @@ export const toolGroups: ToolGroup[] = [
   },
   {
     title: "SEO & Research",
+    icon: Search,
     tools: [
       {
         title: "Ahrefs",
@@ -221,6 +327,7 @@ export const toolGroups: ToolGroup[] = [
   },
   {
     title: "AI Assistants",
+    icon: Sparkles,
     tools: [
       {
         title: "ChatGPT",
@@ -236,6 +343,32 @@ export const toolGroups: ToolGroup[] = [
         title: "Perplexity AI",
         description: "Source-backed research and fact-checking.",
         icon: MessageSquareText,
+      },
+    ],
+  },
+  {
+    title: "Web Development",
+    icon: CodeXml,
+    tools: [
+      {
+        title: "HTML & CSS",
+        description: "Semantic, responsive layouts built mobile-first.",
+        icon: PanelsTopLeft,
+      },
+      {
+        title: "JavaScript & TypeScript",
+        description: "Interactive, type-safe front-end behaviour.",
+        icon: Braces,
+      },
+      {
+        title: "React",
+        description: "Component-based interfaces and web apps.",
+        icon: Component,
+      },
+      {
+        title: "Git & GitHub",
+        description: "Version control and a clean deployment workflow.",
+        icon: GitBranch,
       },
     ],
   },
@@ -296,7 +429,7 @@ export const experiences: ExperienceItem[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Projects                                                            */
+/* 4. Featured Projects                                                */
 /* ------------------------------------------------------------------ */
 
 export const featuredProject = {
@@ -315,6 +448,17 @@ export const featuredProject = {
     "Website optimization",
     "Search visibility improvements",
   ],
+};
+
+export const blogProject = {
+  label: "Live Project",
+  title: "Learn SEO Today",
+  category: "SEO Education Blog",
+  description:
+    "A public SEO blog I built and write myself. Its 7 published guides explain search fundamentals in plain English — each one starts with a technique I've just used on a live page.",
+  guideCount: "7 published guides",
+  url: profile.blogUrl,
+  urlLabel: profile.blogDisplay,
 };
 
 export type ProjectScreenshot = {
@@ -390,6 +534,151 @@ export const futureProjects = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* 5. Case Studies & Results                                           */
+/* ------------------------------------------------------------------ */
+
+export const resultsSection = {
+  eyebrow: "Case Studies & Results",
+  heading: "Results you can verify.",
+  lead:
+    "I only publish numbers I can stand behind. The Dentx Studio engagement is still in progress, so this section shows the work underway and how its outcomes will be measured — not invented metrics.",
+  caseSummary:
+    "SEO work focused on improving search visibility for a dental clinic website — keyword research, on-page SEO and website optimization are underway while the project is in progress.",
+  frameworkEyebrow: "Measurement",
+  frameworkHeading: "What gets measured",
+  frameworkText:
+    "When The Dentx Studio results are ready, they'll be reported from the tools that track the work — not estimates or screenshots without context.",
+  metrics: [
+    {
+      title: "Google Search Console",
+      description: "Impressions, clicks, CTR and average position for target queries.",
+      icon: ChartColumn,
+    },
+    {
+      title: "Google Analytics 4",
+      description: "Organic sessions and enquiries from visitors who found the site in search.",
+      icon: ChartNoAxesCombined,
+    },
+    {
+      title: "Ahrefs",
+      description: "Keyword rankings, visibility and backlink profile growth.",
+      icon: TrendingUp,
+    },
+    {
+      title: "Technical health",
+      description:
+        "Indexing, Core Web Vitals and crawl issues from PageSpeed Insights and Screaming Frog.",
+      icon: Gauge,
+    },
+  ] as { title: string; description: string; icon: LucideIcon }[],
+  pendingNote: "No metrics are published until they are confirmed.",
+};
+
+/* ------------------------------------------------------------------ */
+/* 6. My Process                                                       */
+/* ------------------------------------------------------------------ */
+
+export type ProcessStep = {
+  number: string;
+  title: string;
+  description: string;
+  output: string;
+  icon: LucideIcon;
+};
+
+export const processSection = {
+  eyebrow: "My Process",
+  heading: "From first conversation to reported results",
+  lead:
+    "A clear five-step process so you always know what's happening, why it matters and what comes next.",
+  steps: [
+    {
+      number: "01",
+      title: "Discovery",
+      description:
+        "We start with a short conversation about your business, your customers and what success looks like. I review your website and current search presence so we're working from facts.",
+      output: "Goals & scope",
+      icon: Compass,
+    },
+    {
+      number: "02",
+      title: "Audit",
+      description:
+        "I check technical health, on-page setup, content and existing visibility — using tools like Search Console, GA4, Ahrefs and Screaming Frog where access is available.",
+      output: "Findings & priorities",
+      icon: FileSearch,
+    },
+    {
+      number: "03",
+      title: "Strategy",
+      description:
+        "You get a clear, prioritized plan: which keywords and topics to target, which pages to fix or create, and the order that makes sense for your goals.",
+      output: "Keyword & action plan",
+      icon: Route,
+    },
+    {
+      number: "04",
+      title: "Implementation",
+      description:
+        "I put the plan to work — on-page improvements, content structure, internal links, technical fixes and SEO-ready web development.",
+      output: "Work delivered",
+      icon: CodeXml,
+    },
+    {
+      number: "05",
+      title: "Reporting",
+      description:
+        "I review what changed in plain English using Search Console, GA4 and ranking data, then set the next priorities. Only verified results are reported.",
+      output: "Plain-English report",
+      icon: ChartColumn,
+    },
+  ] as ProcessStep[],
+};
+
+/* ------------------------------------------------------------------ */
+/* 9. Testimonials                                                     */
+/* ------------------------------------------------------------------ */
+
+export const testimonials = {
+  eyebrow: "Testimonials",
+  heading: "Client feedback",
+  lead: "Genuine feedback from clients and collaborators — published only with permission.",
+  emptyTitle: "No public testimonials yet.",
+  emptyText:
+    "The Dentx Studio project is still in progress, so I haven't collected public client quotes yet. I'd rather keep this space honest than fill it with feedback that isn't real. Verified testimonials will appear here as projects wrap up.",
+  inviteText: "Have we worked together before?",
+  inviteLinkLabel: "Share your feedback",
+};
+
+/* ------------------------------------------------------------------ */
+/* 10. Contact                                                         */
+/* ------------------------------------------------------------------ */
+
+export const contactSection = {
+  eyebrow: "Contact",
+  heading: "Let's Work Together",
+  lead:
+    "Have a website that isn't pulling its weight in search, or a project ready to launch? Tell me what you're working on and I'll reply with practical next steps.",
+  steps: [
+    {
+      number: "01",
+      title: "Share your goals",
+      text: "Send a message with your website, if you have one, and what you want to improve.",
+    },
+    {
+      number: "02",
+      title: "Get a clear reply",
+      text: "I'll review it and reply with honest next steps — no pressure and no jargon.",
+    },
+    {
+      number: "03",
+      title: "Plan the work",
+      text: "If it's a good fit, we agree on scope, timeline and what happens first.",
+    },
+  ],
+};
+
+/* ------------------------------------------------------------------ */
 /* Education & Certification                                           */
 /* ------------------------------------------------------------------ */
 
@@ -422,33 +711,6 @@ export const certification = {
   issueDate: "20 Jul 2026",
   certificateId: "FWGAXH6MK",
   verifyUrl: "https://digiskills.pk/verify",
-};
-
-/* ------------------------------------------------------------------ */
-/* Career Goals                                                        */
-/* ------------------------------------------------------------------ */
-
-export const careerGoals = {
-  eyebrow: "Career Goals",
-  heading: "Always Learning. Always Growing.",
-  text: "My goal is to combine SEO, web development and emerging technologies to help businesses build a stronger digital presence. I believe in continuous learning, practical experience and delivering meaningful results.",
-  pillars: [
-    {
-      title: "SEO",
-      icon: Search,
-      description: "Helping businesses earn visibility where their customers are already searching.",
-    },
-    {
-      title: "Web Development",
-      icon: CodeXml,
-      description: "Building clean, modern websites that support real business goals.",
-    },
-    {
-      title: "Emerging Technologies",
-      icon: Sparkles,
-      description: "Staying curious and adapting as the digital landscape continues to evolve.",
-    },
-  ] as { title: string; icon: LucideIcon; description: string }[],
 };
 
 /* ------------------------------------------------------------------ */

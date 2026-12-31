@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { CASE_STUDY_PATH, about, profile } from "../../data/site";
 import Reveal from "../ui/Reveal";
 import SectionHeading from "../ui/SectionHeading";
+import Experience from "./Experience";
+import EducationCertifications from "./EducationCertifications";
 
 export default function About() {
   return (
@@ -36,7 +38,7 @@ export default function About() {
         </div>
 
         <Reveal className="about__aside" delay={120}>
-          <aside className="profile-card" aria-label="Profile overview">
+          <section className="profile-card" aria-label="Profile overview">
             <div className="profile-card__head">
               <span className="profile-card__monogram" aria-hidden="true">
                 SA
@@ -71,8 +73,13 @@ export default function About() {
               </span>
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-          </aside>
+          </section>
         </Reveal>
+      </div>
+
+      <div className="container about__journey">
+        <Experience />
+        <EducationCertifications />
       </div>
     </section>
   );
